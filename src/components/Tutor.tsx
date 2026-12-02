@@ -49,11 +49,13 @@ export default function Tutor({ ws, state, seed }: { ws: string; state: AppState
       sent.current = seed.nonce;
       setTopicId(seed.topicId);
       topicRef.current = seed.topicId;
-      sendMessage({ text: seed.text });
+      void sendMessage({ text: seed.text });
     }
   }, [seed, sendMessage]);
 
-  useEffect(() => bottom.current?.scrollIntoView({ behavior: "smooth" }), [messages]);
+  useEffect(() => {
+    bottom.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
 
   const weak = [...(state?.topics ?? [])].filter((t) => t.missing.length).sort((a, b) => (a.mastery ?? 100) - (b.mastery ?? 100))[0];
   const busy = status === "submitted" || status === "streaming";
